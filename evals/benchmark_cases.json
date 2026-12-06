@@ -1,0 +1,160 @@
+[
+  {
+    "case_id": "BM_01_HYDE_MULTIHOP",
+    "goal": "Compare HyDE vs standard dense retrieval for multi-hop RAG hallucination reduction",
+    "expected_keywords": ["HyDE", "dense", "multi-hop", "hallucination", "benchmark"],
+    "requires_conflict_detection": true,
+    "requires_quant_check": true,
+    "local_note": "Lab Benchmark Note: Standard dense BGE-small achieved 64.0% Recall@5 on internal multi-hop QA, whereas uncalibrated HyDE dropped to 58.5% when hypothetical documents hallucinated entity names.",
+    "snapshot_sources": [
+      {
+        "source_id": "ARX_2212_10496",
+        "dag_node_id": "N1_PRIMARY_LIT",
+        "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+        "url_or_path": "https://arxiv.org/abs/2212.10496",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2022,
+        "trust_score": 0.85,
+        "text": "HyDE generates a hypothetical document and encodes it to outperform unsupervised dense retrieval by 12.5% on web search and zero-shot benchmarks."
+      },
+      {
+        "source_id": "ARX_2501_99001",
+        "dag_node_id": "N2_COUNTER_EVIDENCE",
+        "title": "Failure Modes of Hypothetical Document Embeddings in Multi-Hop Reasoning",
+        "url_or_path": "https://arxiv.org/abs/2501.99001",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2025,
+        "trust_score": 0.84,
+        "text": "On multi-hop QA benchmarks, HyDE exhibits a 19.0% error amplification rate when fabricated entities misdirect dense retrieval away from bridge passages."
+      }
+    ],
+    "quant_checks": [
+      {"expression": "64.0 - 58.5", "expected": 5.5}
+    ]
+  },
+  {
+    "case_id": "BM_02_AGI_BENCHMARKS",
+    "goal": "Evaluate AGI benchmark saturation, contamination, and capability taxonomies",
+    "expected_keywords": ["AGI", "taxonomy", "contamination", "benchmark", "reasoning"],
+    "requires_conflict_detection": true,
+    "requires_quant_check": false,
+    "local_note": null,
+    "snapshot_sources": [
+      {
+        "source_id": "ARX_2311_02462",
+        "dag_node_id": "N1_PRIMARY_LIT",
+        "title": "Levels of AGI for Operationalizing Progress on the Path to AGI",
+        "url_or_path": "https://arxiv.org/abs/2311.02462",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2023,
+        "trust_score": 0.85,
+        "text": "This framework introduces levels of AGI performance, generality, and autonomy, providing a common language to compare models and measure progress along the path to AGI."
+      },
+      {
+        "source_id": "OAX_CONTAM_2025",
+        "dag_node_id": "N2_COUNTER_EVIDENCE",
+        "title": "Inadequacies of Large Language Model Benchmarks in the Era of Generative AI",
+        "url_or_path": "https://doi.org/10.1109/tai.2025.0001",
+        "origin": "openalex",
+        "tier": "tier1_primary",
+        "published_year": 2025,
+        "trust_score": 0.86,
+        "text": "Empirical audits show benchmark contamination and memorization artifacts inflate AGI reasoning scores, causing brittle degradation under out-of-distribution perturbations."
+      }
+    ],
+    "quant_checks": []
+  },
+  {
+    "case_id": "BM_03_HYBRID_RAG_LOCAL_VS_WEB",
+    "goal": "Assess hybrid BM25 plus dense vector retrieval versus pure vector search on technical documents",
+    "expected_keywords": ["hybrid", "BM25", "vector", "retrieval", "exact"],
+    "requires_conflict_detection": false,
+    "requires_quant_check": true,
+    "local_note": "Internal Experiment 7: Adding SQLite FTS5 BM25 via Reciprocal Rank Fusion improved exact identifier Recall@5 from 71.0% to 88.5% across 120 API reference queries.",
+    "snapshot_sources": [
+      {
+        "source_id": "WEB_QDRANT_RRF",
+        "dag_node_id": "N1_PRIMARY_LIT",
+        "title": "Hybrid Search with Reciprocal Rank Fusion Benchmarks",
+        "url_or_path": "https://qdrant.tech/articles/hybrid-search",
+        "origin": "web",
+        "tier": "tier2_reputable",
+        "published_year": 2025,
+        "trust_score": 0.72,
+        "text": "Combining sparse keyword matching with dense embeddings via Reciprocal Rank Fusion consistently outperforms standalone dense vector search on exact technical identifiers."
+      }
+    ],
+    "quant_checks": [
+      {"expression": "88.5 - 71.0", "expected": 17.5}
+    ]
+  },
+  {
+    "case_id": "BM_04_SECONDARY_SOURCE_DRIFT",
+    "goal": "Verify whether small open-weight models match frontier reasoning without retrieval grounding",
+    "expected_keywords": ["open-weight", "reasoning", "grounding", "citation", "drift"],
+    "requires_conflict_detection": true,
+    "requires_quant_check": false,
+    "local_note": null,
+    "snapshot_sources": [
+      {
+        "source_id": "WEB_BLOG_HYPE",
+        "dag_node_id": "N1_PRIMARY_LIT",
+        "title": "Tech Blog Claiming 98% Accuracy on Small Models",
+        "url_or_path": "https://example-ai-blog.test/small-models",
+        "origin": "web",
+        "tier": "tier3_secondary",
+        "published_year": 2025,
+        "trust_score": 0.48,
+        "text": "Small open-weight models achieve 98% reasoning accuracy without external retrieval grounding across open benchmarks."
+      },
+      {
+        "source_id": "ARX_AUDIT_2025",
+        "dag_node_id": "N2_COUNTER_EVIDENCE",
+        "title": "Citation Hallucination and Reasoning Failures in Ungrounded Small Models",
+        "url_or_path": "https://arxiv.org/abs/2504.12345",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2025,
+        "trust_score": 0.85,
+        "text": "Ungrounded small open-weight models fail and exhibit 34.0% fabricated citation rates without retrieval grounding, contradicting unverified blog summaries."
+      }
+    ],
+    "quant_checks": []
+  },
+  {
+    "case_id": "BM_05_TRAJECTORY_LOCK_AND_ZERO_PRUNE",
+    "goal": "Analyze MeTTa symbolic provenance graphs for multi-agent hallucination detection",
+    "expected_keywords": ["MeTTa", "symbolic", "provenance", "hallucination", "audit"],
+    "requires_conflict_detection": false,
+    "requires_quant_check": false,
+    "local_note": "Project Memo: MeTTa symbolic provenance graphs flagged circular citations in 100% of synthetic test cases with 0 LLM tokens.",
+    "snapshot_sources": [
+      {
+        "source_id": "ARX_METTA_NS",
+        "dag_node_id": "N1_PRIMARY_LIT",
+        "title": "Neuro-Symbolic Verification with MeTTa Atomspace Graphs",
+        "url_or_path": "https://arxiv.org/abs/2502.54321",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2025,
+        "trust_score": 0.83,
+        "text": "MeTTa Atomspace graphs enable recursive symbolic provenance auditing to detect hallucinated reasoning chains and circular dependencies."
+      },
+      {
+        "source_id": "WEB_CONFOUND_NOISE",
+        "dag_node_id": "N2_COUNTER_EVIDENCE",
+        "title": "Limitations of Rigid Rule Systems on Ambiguous Evidence",
+        "url_or_path": "https://arxiv.org/abs/2503.11111",
+        "origin": "arxiv",
+        "tier": "tier1_primary",
+        "published_year": 2025,
+        "trust_score": 0.81,
+        "text": "Purely rigid symbolic rule filters risk premature pruning when unexpected confounding evidence uses unfamiliar terminology during audit."
+      }
+    ],
+    "quant_checks": []
+  }
+]

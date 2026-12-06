@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "citation_integrity_metric": 0.8,
+    "hallucinations_v1": {
+      "threshold": 0.7,
+      "judge_model_options": {
+        "judge_model": "gemini-3.5-flash-lite",
+        "num_samples": 1
+      }
+    }
+  },
+  "custom_metrics": {
+    "citation_integrity_metric": {
+      "code_config": {
+        "name": "research_system.evals.adk_metrics.citation_integrity_metric"
+      },
+      "description": "Checks that every cited [source_id] matches SQLite sources for the run with zero fabricated IDs."
+    }
+  },
+  "parallelism": 1
+}

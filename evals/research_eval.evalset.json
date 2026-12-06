@@ -1,0 +1,31 @@
+{
+  "eval_set_id": "research_system_evalset",
+  "name": "Outer-DAG + MeTTa Research Eval Set",
+  "description": "ADK native evaluation set testing multi-hop RAG, AGI benchmarking, and counter-evidence auditing.",
+  "eval_cases": [
+    {
+      "eval_id": "hyde_vs_dense_multihop",
+      "conversation": [
+        {
+          "invocation_id": "inv_hyde_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Compare HyDE vs standard dense retrieval for multi-hop RAG hallucination reduction"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "An audited synthesis comparing HyDE and standard dense retrieval for multi-hop RAG, detailing Multi-HyDE improvements, single-pass error propagation counter-evidence, Evidence Tension Map, and verified SQLite Claim-to-Quote Matrix."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
