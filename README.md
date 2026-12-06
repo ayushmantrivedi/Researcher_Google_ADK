@@ -8,7 +8,7 @@ A neuro-symbolic multi-agent research environment built natively on **Google ADK
 - **Fallback Open (`FallbackModel`):** Fails over cleanly across `gemini-3.5-flash` ↔ `gemini-3.5-flash-lite` ↔ optional `GROQ_API_KEY` (`LiteLlm`) ↔ optional local `Ollama`.
 
 ## Running via Native Google ADK Commands
-From `d:\Ayushman Journey\google ADK`:
+From `your cloned repo folder`:
 
 ```powershell
 # 1. Interactive Web UI
